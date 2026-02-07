@@ -8,6 +8,7 @@
         action="/listings/<%= foundlisting._id %>?_method=PUT"
         novalidate
         class="needs-validation"
+        enctype="multipart/form-data"
       >
         <div class="mb-3">
           <label for="title" class="form-label">Title</label>
@@ -29,15 +30,14 @@
           <div class="invalid-feedback">Please enter a short discription</div>
         </div>
 
+        <div class="mb-3 card listing-card col-6">
+          Original listing image<br />
+          <img src="<%= originalImageUrl %>" alt="Random image" />
+        </div>
+
         <div class="mb-3">
-          <label for="image" class="form-label">Image Link</label>
-          <input
-            type="text"
-            name="listing[image]"
-            value="<%= foundlisting.image %>"
-            class="form-control"
-            required
-          />
+          <label for="image" class="form-label">Upload New Image Link</label>
+          <input type="file" name="listing[image]" class="form-control" />
         </div>
 
         <div class="row">
@@ -83,5 +83,4 @@
       </form>
     </div>
   </div>
-  <script src="js/script.js"></script>
 </body>
